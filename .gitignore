@@ -1,0 +1,10 @@
+# Azure CLI / local state
+.azure/
+*.parameters.local.json
+exported.json
+*.json.bak
+
+# Never commit secrets or keys
+.env
+*.pem
+*.key
