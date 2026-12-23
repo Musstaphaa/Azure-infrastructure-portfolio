@@ -64,3 +64,47 @@ resource spokeData 'Microsoft.Network/virtualNetworks@2024-05-01' = {
     ]
   }
 }
+
+resource hubToApp 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-05-01' = {
+  parent: hub
+  name: 'hub-to-app'
+  properties: {
+    remoteVirtualNetwork: {
+      id: spokeApp.id
+    }
+    allowVirtualNetworkAccess: true
+  }
+}
+
+resource appToHub 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-05-01' = {
+  parent: spokeApp
+  name: 'app-to-hub'
+  properties: {
+    remoteVirtualNetwork: {
+      id: hub.id
+    }
+    allowVirtualNetworkAccess: true
+  }
+}
+
+resource hubToData 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-05-01' = {
+  parent: hub
+  name: 'hub-to-data'
+  properties: {
+    remoteVirtualNetwork: {
+      id: spokeData.id
+    }
+    allowVirtualNetworkAccess: true
+  }
+}
+
+resource dataToHub 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-05-01' = {
+  parent: spokeData
+  name: 'data-to-hub'
+  properties: {
+    remoteVirtualNetwork: {
+      id: hub.id
+    }
+    allowVirtualNetworkAccess: true
+  }
+}
