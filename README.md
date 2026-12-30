@@ -9,6 +9,13 @@ Each project is built in a real Azure subscription, documented with what was bui
 | # | Project | Focus | Status |
 | :--- | :--- | :--- | :--- |
 | 01 | [IaC Baseline](01-iac-baseline) | Bicep: storage account and a small hub-spoke network (VNets, peering, NSG) | In progress (storage done, hub-spoke code written, not deployed yet) |
+
+## Roadmap
+
+Next projects, in order:
+
+| # | Project | Focus | Status |
+| :--- | :--- | :--- | :--- |
 | 02 | Hub-Spoke in Terraform | The network from project 01 rebuilt in Terraform | Planned |
 | 03 | Backup & DR | VM backup, Azure Site Recovery and a restore runbook, compared with Veeam | Planned |
 | 04 | Hybrid Identity | AD DS, Microsoft Entra Connect, RBAC, Conditional Access | Planned |
